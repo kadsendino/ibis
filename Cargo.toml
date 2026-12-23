@@ -1,0 +1,21 @@
+[package]
+name = "ibis"
+description = "Drive an IBIS passenger display (VDV 300) from Linux: clock, text and now playing."
+authors = ["kadsendino"]
+repository = "https://github.com/kadsendino/ibis"
+license = "MIT"
+version = "1.0.0"
+edition = "2024"
+
+[package.metadata.aur]
+depends = ["playerctl", "systemd-libs"]
+makedepends = ["pkgconf", "cargo"]
+provides = ["ibis"]
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+serialport = { version = "4", default-features = false }
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+
+[profile.release]
+strip = true
