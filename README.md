@@ -84,8 +84,8 @@ If the converter is not plugged in yet, the service keeps retrying every 5 secon
 
 ### Notes
 
-- Music mode shows at most 20 characters, cut at a word boundary where possible. When nothing is playing it shows the clock.
-- Umlauts (ä ö ü Ä Ö Ü ß) are converted to the IBIS charset. Because of that, `[ ] { } | \ ~` cannot be shown: on the display they appear as umlauts.
+- Music mode shows at most 30 characters, cut at a word boundary where possible. When nothing is playing it shows the clock.
+- Only characters the display can show are sent. It uses the German 7-bit charset, so ä ö ü Ä Ö Ü ß § work, while `[ ] { } | \ ~ @` are replaced by look-alikes (`( ) ( ) / / - at`). Accents are simplified (é → e), typographic dashes and quotes become plain ones, and anything else (emoji, other scripts) is dropped. `ibis status` shows exactly what is on the display.
 - Text is sent as telegram `zI` (DS003c, inner display text).
 - The command socket lives at `$XDG_RUNTIME_DIR/ibis.sock`.
 

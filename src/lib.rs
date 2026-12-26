@@ -38,7 +38,7 @@ enum Cmd {
     Clock { format: Option<String> },
     /// Show a text (resent every minute)
     Text { text: String },
-    /// Show artist and title from playerctl, alternating (max 20 characters)
+    /// Show artist and title from playerctl, alternating (max 30 characters)
     Music,
     /// Play the fake loading bar once, then return to the current mode
     Bar { title: Option<String> },

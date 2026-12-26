@@ -7,10 +7,12 @@ pub fn fit(text: &str, max: usize) -> String {
         return text.to_string();
     }
     let cut: String = text.chars().take(max).collect();
-    match cut.rfind(' ') {
-        Some(pos) if cut[..pos].chars().count() >= max * 2 / 3 => cut[..pos].trim_end().to_string(),
-        _ => cut.trim_end().to_string(),
-    }
+    let cut = match cut.rfind(' ') {
+        Some(pos) if cut[..pos].chars().count() >= max * 2 / 3 => &cut[..pos],
+        _ => cut.as_str(),
+    };
+    // no dangling separators like "Song -" or "Artist &"
+    cut.trim_end_matches([' ', '-', '/', '&', ',', ':', ';', '+', '(', '"', '\'']).to_string()
 }
 
 /// Current date/time; `%a` is replaced by the configured weekday name.
@@ -27,7 +29,8 @@ mod tests {
     #[test]
     fn fit_to_twenty() {
         assert_eq!(fit("Short", 20), "Short");
-        assert_eq!(fit("Bohemian Rhapsody - Remastered 2011", 20), "Bohemian Rhapsody -");
+        assert_eq!(fit("Bohemian Rhapsody - Remastered 2011", 20), "Bohemian Rhapsody");
+        assert_eq!(fit("Halo (Live) - \"Remix\"", 20), "Halo (Live)");
         assert_eq!(fit("Supercalifragilisticexpialidocious", 20), "Supercalifragilistic");
         assert!(fit("Die Ärzte und die Toten Hosen live", 20).chars().count() <= 20);
     }

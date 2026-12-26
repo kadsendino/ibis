@@ -21,7 +21,7 @@ const MUSIC_SWAP: Duration = Duration::from_secs(5);
 /// How often playerctl is asked for the current track.
 const MUSIC_POLL: Duration = Duration::from_secs(2);
 /// Maximum characters for artist/title in music mode.
-const MUSIC_MAX: usize = 20;
+const MUSIC_MAX: usize = 30;
 const TICK: Duration = Duration::from_millis(200);
 const RECONNECT: Duration = Duration::from_secs(5);
 
@@ -253,9 +253,10 @@ fn main_loop(cfg: &Config, state: &Arc<Mutex<State>>) -> Result<(), Box<dyn std:
                     Mode::Raw(r) => r.clone(),
                     Mode::Off => String::new(),
                 };
-                let telegram_text = match &s.mode {
-                    Mode::Raw(r) => r.clone(),
-                    _ => telegram::inner_text(&shown),
+                let (telegram_text, shown) = match &s.mode {
+                    Mode::Raw(r) => (r.clone(), shown),
+                    // `ibis status` reports exactly what the display can show
+                    _ => (telegram::inner_text(&shown), telegram::sanitize(&shown)),
                 };
                 let force = std::mem::take(&mut s.force);
                 (telegram_text, shown, force)
@@ -321,7 +322,7 @@ impl MusicState {
             _ if self.show_title => title,
             _ => artist,
         };
-        Some(fit(&text, MUSIC_MAX))
+        Some(fit(&telegram::sanitize(&text), MUSIC_MAX))
     }
 }
 
